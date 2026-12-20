@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>weft-viz examples</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        background: #0d1117;
+        color: #c9d1d9;
+        font: 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      main {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 28px 22px 60px;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 22px;
+      }
+      .sub {
+        color: #8b949e;
+        margin: 0 0 18px;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        color: #8b949e;
+        font-size: 12px;
+        background: #161b22;
+        border: 1px solid #21262d;
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-bottom: 22px;
+      }
+      .scene {
+        background: #161b22;
+        border: 1px solid #21262d;
+        border-radius: 10px;
+        padding: 16px 18px;
+        margin-bottom: 22px;
+      }
+      .scene header h2 {
+        margin: 0 0 4px;
+        font-size: 16px;
+      }
+      .scene header p {
+        margin: 0 0 12px;
+        color: #8b949e;
+        font-size: 13px;
+      }
+      .net {
+        margin-bottom: 10px;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .controls button {
+        background: #21262d;
+        border: 1px solid #30363d;
+        color: #c9d1d9;
+        border-radius: 6px;
+        padding: 5px 11px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+      .controls button:hover {
+        border-color: #1f6feb;
+      }
+      .frame-label {
+        color: #8b949e;
+        font-size: 12px;
+        margin-left: 4px;
+      }
+      code {
+        background: #0d1117;
+        padding: 1px 5px;
+        border-radius: 4px;
+        font-size: 12px;
+      }
+      .err {
+        color: #ffa198;
+        background: #490202;
+        border-radius: 6px;
+        padding: 10px 12px;
+      }
+      .foot {
+        color: #6e7681;
+        font-size: 12px;
+        margin-top: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>weft-viz — Petri-net workflow examples</h1>
+      <p class="sub">
+        Framework-agnostic client-side rendering for <code>weft.workflow.v1</code> definitions.
+        Each example is a real Weft definition from <code>examples/workflows/</code>; press
+        Play or step through the marking frames.
+      </p>
+      <div class="legend">
+        <span>◯ place (dashed = workflow input)</span>
+        <span>▭ transition (tool / gate / noop sublabel)</span>
+        <span>🟢 token count in the current marking</span>
+        <span>🟡 last fired transition</span>
+      </div>
+      <div id="scenes"></div>
+      <p class="foot">
+        API: <code>import { mountPetriNet } from './viz/index.js'</code> —
+        <code>const viz = mountPetriNet(el, { definition, marking, active })</code>,
+        then <code>viz.update({ marking, active })</code> as the run advances,
+        <code>viz.destroy()</code> to clean up.
+      </p>
+    </main>
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>

@@ -1,0 +1,86 @@
+{
+  "schema": "weft.workflow.v1",
+  "name": "Purchase Approval",
+  "inputs": [
+    {
+      "name": "request",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "places": [
+    {
+      "id": "request",
+      "type": "string"
+    },
+    {
+      "id": "prepared",
+      "type": "string"
+    },
+    {
+      "id": "approved",
+      "type": "any"
+    },
+    {
+      "id": "done",
+      "type": "any"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "prepare",
+      "in": [
+        {
+          "place": "request"
+        }
+      ],
+      "out": [
+        {
+          "place": "prepared"
+        }
+      ],
+      "effect": {
+        "kind": "tool",
+        "tool": "requests.prepare"
+      }
+    },
+    {
+      "id": "approve",
+      "in": [
+        {
+          "place": "prepared"
+        }
+      ],
+      "out": [
+        {
+          "place": "approved",
+          "from": "prepared"
+        }
+      ],
+      "effect": {
+        "kind": "gate",
+        "gate": "manager-approval"
+      }
+    },
+    {
+      "id": "execute",
+      "in": [
+        {
+          "place": "approved"
+        }
+      ],
+      "out": [
+        {
+          "place": "done"
+        }
+      ],
+      "effect": {
+        "kind": "tool",
+        "tool": "requests.execute"
+      }
+    }
+  ],
+  "budget": {
+    "max_firings": 10
+  }
+}

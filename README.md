@@ -68,9 +68,20 @@ tested (98 cases across schema, guards, validation, and kernel scenarios:
 sequence, AND-split/join, conflict/choice, gate park/resume, budget-bounded
 retry loops, determinism, checkpoint/resume reproducibility).
 
-Not yet built: persistence adapters (runs/firings in a store), a trace/UI
-layer, and remote effect execution — each host embeds Weft and wires
-`Effects` to its own execution substrate.
+Not yet built: persistence adapters (runs/firings in a store) and remote
+effect execution — each host embeds Weft and wires `Effects` to its own
+execution substrate.
+
+## Client-side visualization (`viz/`)
+
+`viz/` ships a framework-agnostic, zero-dependency ESM module for rendering
+Weft definitions as colored Petri nets in the browser: deterministic layered
+layout, an updatable SVG renderer (`mountPetriNet`), marking normalization,
+and generic example workflows plus a step-through gallery. See
+[`viz/README.md`](viz/README.md).
+
+On the Go side, `Marking.Counts()` returns the compact `{place: count}` view a
+renderer or SSE payload needs without exposing token payloads.
 
 ## Tests
 

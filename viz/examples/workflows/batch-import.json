@@ -1,0 +1,63 @@
+{
+  "schema": "weft.workflow.v1",
+  "name": "Batch Import",
+  "inputs": [
+    { "name": "go", "type": "string", "required": true },
+    { "name": "source", "type": "string", "required": true },
+    { "name": "target", "type": "string", "required": true }
+  ],
+  "places": [
+    { "id": "go", "type": "string" },
+    { "id": "source", "type": "string" },
+    { "id": "target", "type": "string" },
+    { "id": "page", "type": "string" },
+    { "id": "report", "type": "string" },
+    { "id": "ids", "type": "array" },
+    { "id": "done", "type": "any" }
+  ],
+  "transitions": [
+    {
+      "id": "fetch_batch",
+      "in": [{ "place": "go" }, { "place": "source" }, { "place": "target" }],
+      "out": [
+        { "place": "page" },
+        { "place": "source", "from": "source" },
+        { "place": "target", "from": "target" }
+      ],
+      "effect": { "kind": "tool", "tool": "batches.fetch" }
+    },
+    {
+      "id": "extract_ids",
+      "in": [{ "place": "page" }],
+      "out": [{ "place": "report" }],
+      "effect": { "kind": "tool", "tool": "batches.extract" }
+    },
+    {
+      "id": "parse_ids",
+      "in": [{ "place": "report" }],
+      "out": [{ "place": "ids", "from": "report", "path": "ids" }],
+      "effect": { "kind": "noop" }
+    },
+    {
+      "id": "apply_batch",
+      "in": [{ "place": "ids" }, { "place": "target" }],
+      "out": [
+        { "place": "target", "from": "target" },
+        { "place": "go", "value": "1" }
+      ],
+      "guard": { "op": "exists", "args": [{ "op": "get", "path": "ids.0" }] },
+      "effect": { "kind": "tool", "tool": "batches.apply" }
+    },
+    {
+      "id": "finish",
+      "in": [{ "place": "ids" }, { "place": "source" }, { "place": "target" }],
+      "out": [{ "place": "done", "value": "DONE" }],
+      "guard": {
+        "op": "not",
+        "args": [{ "op": "exists", "args": [{ "op": "get", "path": "ids.0" }] }]
+      },
+      "effect": { "kind": "noop" }
+    }
+  ],
+  "budget": { "max_firings": 100 }
+}

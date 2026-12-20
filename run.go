@@ -33,6 +33,19 @@ func (m *Marking) Add(place string, tok Token) {
 // Count returns the number of tokens currently in a place.
 func (m *Marking) Count(place string) int { return len(m.Tokens[place]) }
 
+// Counts returns the non-empty places of the marking as a place -> token-count
+// map. It is the compact, token-value-free view a host can publish or render
+// without exposing payloads.
+func (m Marking) Counts() map[string]int {
+	out := map[string]int{}
+	for place, toks := range m.Tokens {
+		if len(toks) > 0 {
+			out[place] = len(toks)
+		}
+	}
+	return out
+}
+
 // Firing is one trace record: the kernel records the intent BEFORE any
 // outside effect runs (Inputs + StartedAt), and the outcome afterwards
 // (ResultCID, Error, EndedAt). (The run's id, fence epoch, and Seq together

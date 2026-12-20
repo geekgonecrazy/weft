@@ -1,0 +1,21 @@
+{
+  "name": "weft-viz",
+  "version": "0.1.0",
+  "description": "Framework-agnostic client-side Petri-net layout and SVG rendering for Weft workflows",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./index.js",
+    "./layout": "./layout.js",
+    "./marking": "./marking.js",
+    "./render": "./render.js"
+  },
+  "files": [
+    "*.js",
+    "README.md",
+    "examples"
+  ],
+  "scripts": {
+    "test": "node --test"
+  }
+}
