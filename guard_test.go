@@ -256,3 +256,21 @@ func TestEvalGuardTotality(t *testing.T) {
 		}()
 	}
 }
+
+// JSON-text tokens: paths can descend into JSON carried in a string token.
+func TestGetPathJSONString(t *testing.T) {
+	v := map[string]any{"results": `{"messages":[{"id":"40117"},{"id":"40095"}],"nextOffset":50}`}
+	got, ok := getPath(v, "results.messages.1.id")
+	if !ok || got != "40095" {
+		t.Fatalf("want 40095, got %v (ok=%v)", got, ok)
+	}
+	if _, ok := getPath(v, "results.messages.5.id"); ok {
+		t.Fatal("out-of-range index should miss")
+	}
+	if _, ok := getPath(v, "results.notJson"); ok {
+		t.Fatal("missing key should miss")
+	}
+	if got, ok := getPath("plain string", "x"); ok {
+		t.Fatalf("non-JSON string should not resolve, got %v", got)
+	}
+}

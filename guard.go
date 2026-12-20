@@ -280,12 +280,24 @@ func asNum(v any) (float64, bool) {
 // getPath navigates a dot path: map keys by name, array elements by numeric
 // index. The first segment resolves against the bindings map itself (an
 // input-arc binding label).
+//
+// A string-valued node carrying JSON (tool results arrive as JSON text) is
+// decoded on demand before descending, so a path can address into structured
+// outputs without changing their token color (e.g. "result.ids" on compose's
+// JSON report, or "results.messages.0.id" on an MCP response).
 func getPath(v any, path string) (any, bool) {
 	if path == "" {
 		return nil, false
 	}
 	cur := v
 	for _, seg := range strings.Split(path, ".") {
+		if s, ok := cur.(string); ok {
+			var dec any
+			if err := json.Unmarshal([]byte(s), &dec); err != nil {
+				return nil, false
+			}
+			cur = dec
+		}
 		switch node := cur.(type) {
 		case map[string]any:
 			nxt, ok := node[seg]
