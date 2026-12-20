@@ -7,6 +7,17 @@ inputs), transitions are rounded rectangles with their effect/tool sublabel,
 arcs carry arrowheads, and token counts / the last fired transition are
 highlighted.
 
+## Screenshots
+
+| Purchase Approval (human gate) | Nightly Report (linear pipeline) |
+|---|---|
+| ![Purchase Approval](screenshots/purchase-approval.png) | ![Nightly Report](screenshots/nightly-report.png) |
+
+![Batch Import token loop](screenshots/batch-import.png)
+
+Rendered by `mountPetriNet` from the generic definitions in `examples/workflows/`;
+the gallery lets you step through the markings and active transitions.
+
 ## Usage
 
 ```html

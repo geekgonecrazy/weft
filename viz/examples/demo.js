@@ -48,13 +48,15 @@ const SCENES = [
   },
 ]
 
+const slugOf = (scene) => scene.file.split('/').pop().replace(/\.json$/, '')
+
 async function loadScene(scene) {
   const res = await fetch(scene.file)
   if (!res.ok) throw new Error(`${scene.file}: HTTP ${res.status}`)
   return res.json()
 }
 
-function buildScene(def, scene) {
+function buildScene(def, scene, initialFrame = 1) {
   const card = document.createElement('article')
   card.className = 'scene'
 
@@ -113,17 +115,23 @@ function buildScene(def, scene) {
 
   controls.append(prev, next, play, label)
   card.append(head, net, controls)
-  show(0)
+  show(Number.isFinite(initialFrame) ? initialFrame : 0)
   return card
 }
 
 async function main() {
   const root = document.getElementById('scenes')
   root.textContent = 'Loading examples…'
+  const params = new URLSearchParams(location.search)
+  const embed = params.has('embed')
+  if (embed) document.body.classList.add('embed')
+  const only = params.get('scene')
+  const frameParam = Number.parseInt(params.get('frame') ?? '1', 10)
+  const scenes = only ? SCENES.filter((s) => slugOf(s) === only) : SCENES
   try {
-    const defs = await Promise.all(SCENES.map((s) => loadScene(s)))
+    const defs = await Promise.all(scenes.map((s) => loadScene(s)))
     root.textContent = ''
-    SCENES.forEach((scene, i) => root.appendChild(buildScene(defs[i], scene)))
+    scenes.forEach((scene, i) => root.appendChild(buildScene(defs[i], scene, frameParam)))
   } catch (e) {
     root.textContent = ''
     const err = document.createElement('p')

@@ -13,9 +13,24 @@
   "files": [
     "*.js",
     "README.md",
-    "examples"
+    "examples",
+    "screenshots"
   ],
   "scripts": {
     "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Aaron Ogle",
+  "keywords": [
+    "petri-net",
+    "workflow",
+    "weft",
+    "visualization",
+    "svg"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geekgonecrazy/weft.git",
+    "directory": "viz"
   }
 }
