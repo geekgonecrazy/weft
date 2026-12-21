@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/weft-logo.png" alt="Weft logo — a gopher weaving a colored Petri net" width="260">
+</p>
+
 # Weft
 
 A deterministic workflow engine built on **bounded colored Petri nets**, in Go,
